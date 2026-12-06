@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/aegis-logo.png" alt="AEGIS Terminal" width="84" />
+  <img src="assets/aegis-logo.jpeg" alt="AEGIS Terminal" width="84" />
   <h1>AEGIS Terminal</h1>
   <p><strong>Native Rust &amp; Tauri developer workspace, WebGL2 terminal, inline Git diff viewer, and performance observatory.</strong></p>
 
@@ -28,6 +28,25 @@
 <div align="center">
   <img src="assets/hero.png" alt="AEGIS Terminal Workspace" width="100%" />
 </div>
+
+---
+
+## Preview
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/git-diff.png" alt="Native Git Graph and Inline Diff Viewer" width="100%" />
+      <br />
+      <sub><strong>Native Git Graph &amp; Inline Diff</strong></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/observatory.png" alt="AEGIS Performance Observatory" width="100%" />
+      <br />
+      <sub><strong>AEGIS Performance Observatory</strong></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
