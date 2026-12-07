@@ -1,0 +1,82 @@
+name: Sync Website Release Manifest
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AEGIS-releases
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate release-manifest.json from latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            async function run() {
+              const res = await fetch(`https://api.github.com/repos/${process.env.REPO}/releases/latest`, {
+                headers: {
+                  Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                  Accept: "application/vnd.github+json",
+                  "User-Agent": "aegis-release-manifest-sync"
+                }
+              });
+              if (!res.ok) throw new Error(`GitHub API error: ${res.status} ${await res.text()}`);
+              const release = await res.json();
+              const assets = (release.assets || []).filter(
+                (a) => !a.name.endsWith(".sig") && a.name !== "latest.json"
+              );
+              const pick = (pred) => {
+                const m = assets.find((a) => pred(a.name.toLowerCase()));
+                return m ? { name: m.name, url: m.browser_download_url, size: m.size } : null;
+              };
+              const manifest = {
+                version: (release.tag_name || "").replace(/^v/, ""),
+                tag: release.tag_name,
+                publishedAt: release.published_at,
+                releaseUrl: release.html_url,
+                platforms: {
+                  windows: {
+                    exe: pick((n) => n.endsWith("-setup.exe") || n.endsWith(".exe")),
+                    msi: pick((n) => n.endsWith(".msi"))
+                  },
+                  macos: {
+                    arm64: pick((n) => n.endsWith(".dmg") && (n.includes("aarch64") || n.includes("arm64"))),
+                    x64: pick((n) => n.endsWith(".dmg") && (n.includes("x64") || n.includes("x86_64") || n.includes("intel"))),
+                    universal: pick((n) => n.endsWith(".dmg") && n.includes("universal"))
+                  },
+                  linux: {
+                    appimage: pick((n) => n.endsWith(".appimage")),
+                    deb: pick((n) => n.endsWith(".deb")),
+                    rpm: pick((n) => n.endsWith(".rpm"))
+                  }
+                }
+              };
+              fs.writeFileSync("release-manifest.json", JSON.stringify(manifest, null, 2) + "\n", "utf8");
+              console.log("Generated manifest for", manifest.tag);
+            }
+            run().catch((e) => { console.error(e); process.exit(1); });
+          '
+
+      - name: Commit updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release-manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync release-manifest.json for latest release"
+            git push origin main
+          else
+            echo "Manifest already up to date."
+          fi
