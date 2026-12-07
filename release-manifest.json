@@ -1,0 +1,46 @@
+{
+  "version": "0.1.4",
+  "tag": "v0.1.4",
+  "publishedAt": "2026-12-05T23:11:25Z",
+  "releaseUrl": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/tag/v0.1.4",
+  "platforms": {
+    "windows": {
+      "exe": {
+        "name": "Aegis_0.1.4_x64-setup.exe",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v0.1.4/Aegis_0.1.4_x64-setup.exe",
+        "size": 5073783
+      },
+      "msi": {
+        "name": "Aegis_0.1.4_x64_en-US.msi",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v0.1.4/Aegis_0.1.4_x64_en-US.msi",
+        "size": 6598656
+      }
+    },
+    "macos": {
+      "arm64": {
+        "name": "Aegis_0.1.4_aarch64.dmg",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v0.1.4/Aegis_0.1.4_aarch64.dmg",
+        "size": 8698894
+      },
+      "x64": null,
+      "universal": null
+    },
+    "linux": {
+      "appimage": {
+        "name": "Aegis_0.1.4_amd64.AppImage",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v0.1.4/Aegis_0.1.4_amd64.AppImage",
+        "size": 86899192
+      },
+      "deb": {
+        "name": "Aegis_0.1.4_amd64.deb",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v0.1.4/Aegis_0.1.4_amd64.deb",
+        "size": 6730820
+      },
+      "rpm": {
+        "name": "Aegis-0.1.4-1.x86_64.rpm",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v0.1.4/Aegis-0.1.4-1.x86_64.rpm",
+        "size": 6736137
+      }
+    }
+  }
+}
