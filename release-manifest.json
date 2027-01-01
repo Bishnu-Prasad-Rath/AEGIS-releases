@@ -19,8 +19,16 @@
     },
     "linux": {
       "appimage": null,
-      "deb": null,
-      "rpm": null
+      "deb": {
+        "name": "Aegis_1.0.1_amd64.deb",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v1.0.1/Aegis_1.0.1_amd64.deb",
+        "size": 10348446
+      },
+      "rpm": {
+        "name": "Aegis-1.0.1-1.x86_64.rpm",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v1.0.1/Aegis-1.0.1-1.x86_64.rpm",
+        "size": 10354505
+      }
     }
   }
 }
