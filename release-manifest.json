@@ -5,8 +5,16 @@
   "releaseUrl": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/tag/v1.0.1",
   "platforms": {
     "windows": {
-      "exe": null,
-      "msi": null
+      "exe": {
+        "name": "Aegis_1.0.1_x64-setup.exe",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v1.0.1/Aegis_1.0.1_x64-setup.exe",
+        "size": 8265898
+      },
+      "msi": {
+        "name": "Aegis_1.0.1_x64_en-US.msi",
+        "url": "https://github.com/Bishnu-Prasad-Rath/AEGIS-releases/releases/download/v1.0.1/Aegis_1.0.1_x64_en-US.msi",
+        "size": 9994240
+      }
     },
     "macos": {
       "arm64": {
