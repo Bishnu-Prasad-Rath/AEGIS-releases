@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-release-manifest
+  cancel-in-progress: false
+
 jobs:
   update-manifest:
     runs-on: ubuntu-latest
@@ -16,6 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Generate release-manifest.json from latest release
         env:
@@ -37,6 +42,12 @@ jobs:
               const assets = (release.assets || []).filter(
                 (a) => !a.name.endsWith(".sig") && a.name !== "latest.json"
               );
+
+              if (assets.length === 0) {
+                console.log("Release", release.tag_name, "has no installer assets yet; skipping manifest overwrite.");
+                return;
+              }
+
               const pick = (pred) => {
                 const m = assets.find((a) => pred(a.name.toLowerCase()));
                 return m ? { name: m.name, url: m.browser_download_url, size: m.size } : null;
@@ -63,16 +74,26 @@ jobs:
                   }
                 }
               };
-              fs.writeFileSync("release-manifest.json", JSON.stringify(manifest, null, 2) + "\n", "utf8");
-              console.log("Generated manifest for", manifest.tag);
+              fs.writeFileSync("/tmp/release-manifest.json", JSON.stringify(manifest, null, 2) + "\n", "utf8");
+              console.log(`Generated manifest for ${manifest.tag} (${assets.length} installer assets).`);
             }
             run().catch((e) => { console.error(e); process.exit(1); });
           '
 
       - name: Commit updated manifest
         run: |
+          if [ ! -f /tmp/release-manifest.json ]; then
+            echo "No manifest generated; skipping commit."
+            exit 0
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin main
+          git checkout -B main origin/main
+          cp /tmp/release-manifest.json release-manifest.json
+
           git add release-manifest.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: sync release-manifest.json for latest release"
